@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -15,7 +14,6 @@ import androidx.navigation.compose.rememberNavController
 import com.example.ptm8.view.FormIsian
 import com.example.ptm8.view.TampilData
 import com.example.ptm8.viewmodel.SiswaViewModel
-import com.example.ptm8.model.DataJK
 import com.example.ptm8.model.DataJK.JenisK
 
 enum class Navigasi {
