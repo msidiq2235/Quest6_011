@@ -34,7 +34,7 @@ fun TampilData(
 ){
     val items = listOf(
         Pair(first = stringResource(id = R.string.nama_lengkap), second = statusUiSiswa.nama),
-        Pair(first = stringResource(id = R.string.jenis_kelamin), second = "Lainnya"),
+        Pair(first = stringResource(id = R.string.jenis_kelamin), second = statusUiSiswa.gender),
         Pair(first = stringResource(id = R.string.alamat), second =  "Yogyakarta")
     )
     Scaffold (modifier = Modifier,
