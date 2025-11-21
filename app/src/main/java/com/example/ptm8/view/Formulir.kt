@@ -1,24 +1,10 @@
 package com.example.ptm8.view
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.DividerDefaults.Thickness
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,14 +13,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.ptm8.R
 
-@OptIn( ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormIsian(
-    JenisK:List<String> = listOf("Laki-laki","Perempuan"),
-    OnSubmitBtnClick : () -> Unit
+    pilihanJK: List<String>,
+    onSubmitButtonClicked: (MutableList<String>) -> Unit,
+    modifier: Modifier = Modifier
 ) {
+
+    var txtNama by rememberSaveable { mutableStateOf("") }
+    var txtAlamat by remember { mutableStateOf("") }
+    var txtGender by remember { mutableStateOf("") }
+
     Scaffold(
-        modifier = Modifier,
+        modifier = modifier,
         topBar = {
             TopAppBar(
                 title = { Text(text = stringResource(id = R.string.home), color = Color.White) },
@@ -43,59 +35,79 @@ fun FormIsian(
                 )
             )
         }
-
     ) { isiRuang ->
         Column(
-            modifier = Modifier.padding(paddingValues = isiRuang),
+            modifier = Modifier.padding(isiRuang),
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
             OutlinedTextField(
-                value = "",
+                value = txtNama,
                 singleLine = true,
                 modifier = Modifier
                     .padding(top = 20.dp)
-                    .width(width = 250.dp),
+                    .width(250.dp),
                 label = { Text(text = "Nama Lengkap") },
-                onValueChange = {},
+                onValueChange = { txtNama = it }
             )
+
             HorizontalDivider(
                 modifier = Modifier
-                    .padding(all = 20.dp)
-                    .width(width = 250.dp), thickness = Thickness, color = Color.Red
+                    .padding(20.dp)
+                    .width(250.dp),
+                thickness = 1.dp,
+                color = Color.Red
             )
-            Row {
-                JenisK.forEach { item ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                pilihanJK.forEach { item ->
+                    Row(
+                        modifier = Modifier
+                            .selectable(
+                                selected = txtGender == item,
+                                onClick = { txtGender = item }
+                            )
+                            .padding(end = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         RadioButton(
-                            selected = false,
-                            onClick = { item }
+                            selected = txtGender == item,
+                            onClick = { txtGender = item }
                         )
                         Text(text = item)
                     }
                 }
             }
+
             HorizontalDivider(
                 modifier = Modifier
-                    .padding(all = 20.dp)
-                    .width(width = 250.dp),
+                    .padding(20.dp)
+                    .width(250.dp),
                 thickness = 1.dp,
                 color = Color.Red
             )
+
             OutlinedTextField(
-                value = "",
+                value = txtAlamat,
                 singleLine = true,
-                modifier = Modifier
-                    .width(width = 250.dp),
-                label = { Text(text = "Alamat") },
-                onValueChange = {},
+                modifier = Modifier.width(250.dp),
+                label = { Text(text = "Alamat Lengkap") },
+                onValueChange = { txtAlamat = it }
             )
-            Spacer(modifier = Modifier.height(height = 30.dp))
+
+            Spacer(modifier = Modifier.height(30.dp))
+
             Button(
-                modifier = Modifier.fillMaxWidth(fraction = 1f)
-                    .padding(all = 25.dp),
-                onClick = OnSubmitBtnClick
-            ){
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(25.dp),
+                enabled = txtNama.isNotEmpty() && txtAlamat.isNotEmpty() && txtGender.isNotEmpty(),
+                onClick = {
+                    val listData = mutableListOf(txtNama, txtGender, txtAlamat)
+                    onSubmitButtonClicked(listData)
+                }
+            ) {
                 Text(text = stringResource(id = R.string.submit))
             }
         }
